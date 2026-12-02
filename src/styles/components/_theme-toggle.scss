@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+.theme-toggle {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: rem(44);
+  height: rem(44);
+  padding: 0;
+  border: 1px solid $color-border;
+  border-radius: 50%;
+  background-color: transparent;
+  color: $color-text-main;
+  font-size: rem(20);
+  line-height: 1;
+  cursor: pointer;
+  @include transition(background-color, border-color, color);
+
+  &:hover {
+    border-color: $color-accent;
+    color: $color-accent;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__icon {
+    grid-area: 1 / 1;
+    @include transition(opacity, transform);
+
+    &--sun {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+  }
+
+  &[aria-pressed='true'] &__icon--moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  &[aria-pressed='true'] &__icon--sun {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,76 +1,27 @@
 import "../styles/main.scss";
-import { Store } from "./core/store.js";
-import { api } from "./api/http.js";
-import { endpoints } from "./api/endpoints.js";
+import { Burger } from "./components/Burger.js";
+import { ThemeToggle } from "./components/ThemeToggle.js";
+import { i18n } from "./core/i18n.js";
+import { CatalogPage } from "./pages/CatalogPage.js";
+import { DetailsPage } from "./pages/DetailsPage.js";
+import { EnrollmentPage } from "./pages/EnrollmentPage.js";
+import { HomePage } from "./pages/HomePage.js";
 
-// ------------------------------------------
-// Mobile navigation (burger menu)
-// ------------------------------------------
-function initBurger() {
-  const burger = document.querySelector(".header__burger");
-  const nav = document.getElementById("main-nav");
-  if (!burger || !nav) {
-    return;
-  }
+// Each HTML page declares <body data-page="..."> and gets its own controller
+const pages = {
+  home: HomePage,
+  catalog: CatalogPage,
+  details: DetailsPage,
+  enrollment: EnrollmentPage,
+};
 
-  const setOpen = (isOpen) => {
-    burger.setAttribute("aria-expanded", String(isOpen));
-    burger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    nav.classList.toggle("nav--open", isOpen);
-  };
+// Static texts first (data-i18n keys -> src/i18n/en.json), then components and page logic
+i18n.apply();
+ThemeToggle.init();
+Burger.init();
 
-  burger.addEventListener("click", () => {
-    setOpen(burger.getAttribute("aria-expanded") !== "true");
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && burger.getAttribute("aria-expanded") === "true") {
-      setOpen(false);
-      burger.focus();
-    }
-  });
+const PageController = pages[document.body.dataset.page];
+const root = document.getElementById("main");
+if (PageController && root) {
+  new PageController(root);
 }
-
-// ------------------------------------------
-// Starter data demo (runs only if #app exists; used in LR 4)
-// ------------------------------------------
-function initDataDemo() {
-  const root = document.getElementById("app");
-  if (!root) {
-    return;
-  }
-
-  const store = new Store({ items: [], loading: false, error: null });
-
-  const render = () => {
-    const { items, loading, error } = store.get();
-    root.innerHTML = "";
-
-    if (loading) {
-      root.append("Loading...");
-      return;
-    }
-    if (error) {
-      root.append(`Error: ${error}`);
-      return;
-    }
-
-    const list = document.createElement("ul");
-    items.forEach((item) => {
-      const li = document.createElement("li");
-      li.textContent = `${item.title} — ${item.price}`;
-      list.appendChild(li);
-    });
-    root.appendChild(list);
-  };
-
-  store.subscribe(render);
-  store.set({ loading: true });
-  api
-    .get(endpoints.items)
-    .then((res) => store.set({ items: res.data, loading: false, error: null }))
-    .catch((err) => store.set({ error: err.message, loading: false }));
-}
-
-initBurger();
-initDataDemo();

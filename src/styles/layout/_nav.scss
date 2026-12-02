@@ -7,12 +7,15 @@
 
   &--open {
     display: block;
+    --slide-from: -8px; // mobile menu slides down from the header
+    @include animate(slide, fast);
   }
 
   @include media-up(md) {
     display: block;
     flex-basis: auto;
     order: 0;
+    margin-inline: auto;
   }
 
   &__list {

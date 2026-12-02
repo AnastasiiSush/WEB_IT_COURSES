@@ -5,7 +5,7 @@
   width: 100%;
   min-height: rem(44);
   padding: rem(12) rem(16);
-  border: 1px solid rgba($color-text-muted, 0.4);
+  border: 1px solid fade($color-text-muted, 0.4);
   border-radius: $radius-md;
   background-color: $color-field;
   color: $color-text-main;
@@ -23,12 +23,63 @@
 
   &:focus-visible {
     border-color: $color-accent;
-    box-shadow: 0 0 0 3px rgba($color-accent, 0.25);
+    box-shadow: 0 0 0 3px fade($color-accent, 0.25);
     @include focus-ring;
   }
 
-  &:user-invalid {
+  &:user-invalid,
+  &[aria-invalid='true'] {
     border-color: $color-error;
+  }
+
+  &--textarea {
+    resize: vertical;
+    min-height: rem(88);
+  }
+}
+
+.form-error {
+  margin: 0;
+  font-size: $font-size-caption;
+  font-weight: 600;
+  color: $color-error;
+}
+
+.form-hint--counter {
+  align-self: flex-end;
+}
+
+.form-group.form-group--checkbox {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(10);
+
+  .form-error {
+    flex-basis: 100%;
+  }
+}
+
+.form-label--inline {
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.form-checkbox {
+  flex-shrink: 0;
+  width: rem(20);
+  height: rem(20);
+  margin: 0;
+  accent-color: $color-button-hover;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-invalid='true'] {
+    outline: 2px solid $color-error;
+    outline-offset: 2px;
   }
 }
 

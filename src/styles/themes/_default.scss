@@ -1,10 +1,30 @@
 @use '../abstracts' as *;
 
+@mixin theme-vars($palette) {
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+}
+
+// Light theme (default)
 :root {
   color-scheme: light;
-  --color-surface: #{$color-surface};
-  --color-surface-alt: #{$color-surface-alt};
-  --color-accent: #{$color-accent};
-  --color-text: #{$color-text};
-  --color-text-main: #{$color-text-main};
+  @include theme-vars($theme-light);
+}
+
+// Dark theme chosen with the header toggle
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  @include theme-vars($theme-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    @include theme-vars($theme-dark);
+  }
+}
+
+body {
+  @include transition(background-color, color);
 }

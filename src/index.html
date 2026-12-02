@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Success IT School | Home</title>
+  <title data-i18n="home.metaTitle">Success IT School | Home</title>
   <meta name="description" content="Master an IT Profession from Scratch and Get Your First Job Offer. Practical courses taught by top industry mentors.">
+  <%- include('partials/themeInit.ejs') %>
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-page="home">
   <%- include('partials/headerFull.ejs', { active: 'home' }) %>
 
   <main id="main">
@@ -15,19 +16,19 @@
       <div class="hero__container">
     
         <div class="hero__content">
-          <span class="badge">🔥 Admissions Open for 2027</span>
+          <span class="badge" data-i18n="home.badge">🔥 Admissions Open for 2027</span>
       
-          <h1 id="hero-title" class="hero__title">
+          <h1 id="hero-title" class="hero__title" data-i18n="home.title">
             Master an IT Profession from Scratch and Get Your First Job Offer
           </h1>
       
-          <p class="hero__description">
+          <p class="hero__description" data-i18n="home.description">
             Practical courses taught by top industry mentors. Build a real-world portfolio and get fully prepared for technical interviews in 4 months.
           </p>
 
           <div class="hero__actions">
-            <a class="button button--primary" href="courses.html">Explore Courses</a>
-            <a class="button button--secondary" href="details.html">View Curriculum</a>
+            <a class="button button--primary" href="courses.html" data-i18n="common.exploreCourses">Explore Courses</a>
+            <a class="button button--secondary" href="details.html#/item/1" data-i18n="home.viewCurriculum">View Curriculum</a>
           </div>
         </div>
 
@@ -45,7 +46,7 @@
               sizes="(min-width: 1280px) 576px, 100vw"
               width="640"
               height="400"
-              alt="Students learning programming in an IT classroom"
+              alt="Students learning programming in an IT classroom" data-i18n-alt="home.heroAlt"
               loading="eager"
             >
           </picture>
@@ -54,24 +55,24 @@
       </div>
     </section>
 
-    <section class="stats" aria-label="Key statistics">
+    <section class="stats" aria-label="Key statistics" data-i18n-aria-label="home.stats.label">
       <div class="stats__container">
         <ul class="stats__list">
           <li class="stats__item">
             <strong class="stats__value text--h2">1500+</strong>
-            <span class="stats__label text--body">Graduates Employed</span>
+            <span class="stats__label text--body" data-i18n="home.stats.graduates">Graduates Employed</span>
           </li>
           <li class="stats__item">
             <strong class="stats__value text--h2">95%</strong>
-            <span class="stats__label text--body">Hiring Success Rate</span>
+            <span class="stats__label text--body" data-i18n="home.stats.hiring">Hiring Success Rate</span>
           </li>
           <li class="stats__item">
             <strong class="stats__value text--h2">4.9 / 5</strong>
-            <span class="stats__label text--body">Average Student Rating</span>
+            <span class="stats__label text--body" data-i18n="home.stats.rating">Average Student Rating</span>
           </li>
           <li class="stats__item">
             <strong class="stats__value text--h2">20+</strong>
-            <span class="stats__label text--body">Partner IT Companies</span>
+            <span class="stats__label text--body" data-i18n="home.stats.partners">Partner IT Companies</span>
           </li>
         </ul>
       </div>
@@ -80,30 +81,30 @@
     <section id="about" class="benefits" aria-labelledby="benefits-title">
       <div class="benefits__container">
         <header class="benefits__header">
-          <h2 id="benefits-title" class="benefits__title">Why Learn With Us</h2>
-          <p class="benefits__subtitle">Everything you need to go from a complete beginner to a hired tech professional.</p>
+          <h2 id="benefits-title" class="benefits__title" data-i18n="home.benefits.title">Why Learn With Us</h2>
+          <p class="benefits__subtitle" data-i18n="home.benefits.subtitle">Everything you need to go from a complete beginner to a hired tech professional.</p>
         </header>
 
         <ol class="benefits__list">
           <li class="benefits__item">
             <article class="card-benefit">
               <span class="card-benefit__number">01</span>
-              <h3 class="card-benefit__title">Real-World Projects</h3>
-              <p class="card-benefit__text">Build 3+ commercial-grade portfolio projects during your studies to showcase to employers.</p>
+              <h3 class="card-benefit__title" data-i18n="home.benefits.projectsTitle">Real-World Projects</h3>
+              <p class="card-benefit__text" data-i18n="home.benefits.projectsText">Build 3+ commercial-grade portfolio projects during your studies to showcase to employers.</p>
             </article>
           </li>
           <li class="benefits__item">
             <article class="card-benefit">
               <span class="card-benefit__number">02</span>
-              <h3 class="card-benefit__title">1-on-1 Mentorship</h3>
-              <p class="card-benefit__text">Get personal code reviews, detailed feedback, and answers to your questions from Senior engineers.</p>
+              <h3 class="card-benefit__title" data-i18n="home.benefits.mentorshipTitle">1-on-1 Mentorship</h3>
+              <p class="card-benefit__text" data-i18n="home.benefits.mentorshipText">Get personal code reviews, detailed feedback, and answers to your questions from Senior engineers.</p>
             </article>
           </li>
           <li class="benefits__item">
             <article class="card-benefit">
               <span class="card-benefit__number">03</span>
-              <h3 class="card-benefit__title">Career Guarantee</h3>
-              <p class="card-benefit__text">Prepare your CV, practice mock technical interviews, and get direct referrals to partner companies.</p>
+              <h3 class="card-benefit__title" data-i18n="home.benefits.careerTitle">Career Guarantee</h3>
+              <p class="card-benefit__text" data-i18n="home.benefits.careerText">Prepare your CV, practice mock technical interviews, and get direct referrals to partner companies.</p>
             </article>
           </li>
         </ol>
@@ -113,48 +114,48 @@
     <section class="courses-preview" aria-labelledby="courses-title">
       <div class="courses-preview__container">
         <header class="courses-preview__header">
-          <h2 id="courses-title" class="courses-preview__title">Explore Popular Courses</h2>
-          <p class="courses-preview__subtitle">Choose from high-demand IT directions and launch your new career.</p>
+          <h2 id="courses-title" class="courses-preview__title" data-i18n="home.popular.title">Explore Popular Courses</h2>
+          <p class="courses-preview__subtitle" data-i18n="home.popular.subtitle">Choose from high-demand IT directions and launch your new career.</p>
         </header>
 
-        <ul class="courses-preview__list">
-          <% courses.forEach(function(course) { %>
-          <li><%- include('partials/card', { course: course }) %></li>
-          <% }); %>
-        </ul>
+        <ul id="popular-courses" class="courses-preview__list"></ul>
+
+        <div class="courses-preview__more">
+          <a class="button button--secondary" href="courses.html" data-i18n="home.popular.viewAll">View All Courses</a>
+        </div>
       </div>
     </section>
 
     <section id="journey" class="journey" aria-labelledby="journey-title">
       <div class="journey__container">
         <header class="journey__header">
-          <h2 id="journey-title" class="journey__title">How Your Learning Journey Works</h2>
-          <p class="journey__subtitle">A structured 4-step path designed for maximum practical skill acquisition.</p>
+          <h2 id="journey-title" class="journey__title" data-i18n="home.journey.title">How Your Learning Journey Works</h2>
+          <p class="journey__subtitle" data-i18n="home.journey.subtitle">A structured 4-step path designed for maximum practical skill acquisition.</p>
         </header>
 
         <ol class="journey__steps">
           <li class="journey__step">
             <span class="journey__number">01</span>
-            <h3 class="journey__step-title">Watch &amp; Learn</h3>
-            <p class="journey__step-text">Interactive video lessons, code walkthroughs, and live Q&amp;A webinars.</p>
+            <h3 class="journey__step-title" data-i18n="home.journey.step1Title">Watch &amp; Learn</h3>
+            <p class="journey__step-text" data-i18n="home.journey.step1Text">Interactive video lessons, code walkthroughs, and live Q&amp;A webinars.</p>
           </li>
 
           <li class="journey__step">
             <span class="journey__number">02</span>
-            <h3 class="journey__step-title">Practice &amp; Code</h3>
-            <p class="journey__step-text">Solve real coding challenges and receive individual mentor feedback on GitHub.</p>
+            <h3 class="journey__step-title" data-i18n="home.journey.step2Title">Practice &amp; Code</h3>
+            <p class="journey__step-text" data-i18n="home.journey.step2Text">Solve real coding challenges and receive individual mentor feedback on GitHub.</p>
           </li>
 
           <li class="journey__step">
             <span class="journey__number">03</span>
-            <h3 class="journey__step-title">Build Portfolio</h3>
-            <p class="journey__step-text">Develop a complex capstone project that proves your job readiness.</p>
+            <h3 class="journey__step-title" data-i18n="home.journey.step3Title">Build Portfolio</h3>
+            <p class="journey__step-text" data-i18n="home.journey.step3Text">Develop a complex capstone project that proves your job readiness.</p>
           </li>
 
           <li class="journey__step">
             <span class="journey__number">04</span>
-            <h3 class="journey__step-title">Get Hired</h3>
-            <p class="journey__step-text">Pass mock technical interviews, polish your CV, and start receiving job offers.</p>
+            <h3 class="journey__step-title" data-i18n="home.journey.step4Title">Get Hired</h3>
+            <p class="journey__step-text" data-i18n="home.journey.step4Text">Pass mock technical interviews, polish your CV, and start receiving job offers.</p>
           </li>
         </ol>
       </div>
@@ -163,8 +164,8 @@
     <section id="mentors" class="experts" aria-labelledby="experts-title">
       <div class="experts__container">
         <header class="experts__header">
-          <h2 id="experts-title" class="experts__title">Learn From Top Industry Experts</h2>
-          <p class="experts__subtitle">Gain practical skills from Senior developers and Tech Leads working in global IT companies.</p>
+          <h2 id="experts-title" class="experts__title" data-i18n="home.experts.title">Learn From Top Industry Experts</h2>
+          <p class="experts__subtitle" data-i18n="home.experts.subtitle">Gain practical skills from Senior developers and Tech Leads working in global IT companies.</p>
         </header>
 
         <ul class="experts__list">

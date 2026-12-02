@@ -71,7 +71,7 @@
 
 .catalog-filters {
   padding: rem(24);
-  border: 1px solid rgba($color-surface-alt, 0.2);
+  border: 1px solid fade($color-surface-alt, 0.2);
   border-radius: $radius-lg;
   background-color: $color-surface;
 
@@ -79,7 +79,7 @@
     @include flex(row, space-between, center);
     margin-bottom: rem(20);
     padding-bottom: rem(16);
-    border-bottom: 1px solid rgba($color-surface-alt, 0.2);
+    border-bottom: 1px solid fade($color-surface-alt, 0.2);
   }
 
   &__title {
@@ -133,7 +133,7 @@
     width: rem(20);
     height: rem(20);
     margin: 0;
-    border: 2px solid rgba($color-text-muted, 0.6);
+    border: 2px solid fade($color-text-muted, 0.6);
     border-radius: rem(6);
     background-color: transparent;
     cursor: pointer;
@@ -143,8 +143,8 @@
       content: '';
       width: rem(10);
       height: rem(6);
-      border-left: 2px solid $color-text-main;
-      border-bottom: 2px solid $color-text-main;
+      border-left: 2px solid $color-on-accent;
+      border-bottom: 2px solid $color-on-accent;
       transform: rotate(-45deg) scale(0);
       @include transition(transform);
     }
@@ -177,7 +177,7 @@
   &__header {
     @include flex(column, space-between, flex-start, rem(12));
     padding: rem(16) rem(20);
-    border: 1px solid rgba($color-surface-alt, 0.2);
+    border: 1px solid fade($color-surface-alt, 0.2);
     border-radius: $radius-lg;
 
     @include media-up(md) {
@@ -204,7 +204,7 @@
   &__select {
     min-height: rem(40);
     padding: rem(8) rem(14);
-    border: 1px solid rgba($color-surface-alt, 0.4);
+    border: 1px solid fade($color-surface-alt, 0.4);
     border-radius: $radius-sm;
     background-color: $color-field;
     color: $color-text-main;

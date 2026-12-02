@@ -23,7 +23,68 @@
   }
 }
 
+.checkout-page__main {
+  @include flex(column, flex-start, stretch, rem(16));
+  min-width: 0;
+}
+
+.checkout-page__status:empty {
+  display: none;
+}
+
+.checkout-success {
+  @include flex(column, flex-start, center, rem(16));
+  padding: rem(40) rem(24);
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  box-shadow: $shadow-sm;
+  text-align: center;
+  @include animate(appear, slow);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__icon {
+    display: grid;
+    place-content: center;
+    width: rem(64);
+    height: rem(64);
+    border-radius: 50%;
+    background-color: $color-accent;
+    color: $color-on-accent;
+    font-size: rem(32);
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-text-main;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__text {
+    max-width: rem(520);
+    margin: 0;
+  }
+
+  &__actions {
+    @include flex(column, center, stretch, rem(12));
+
+    @include media-up(md) {
+      flex-direction: row;
+    }
+  }
+}
+
 .checkout-form {
+  &[hidden] {
+    display: none;
+  }
+
   @include flex(column, flex-start, stretch, rem(28));
   padding: rem(20);
   border-radius: $radius-lg;
@@ -73,7 +134,7 @@
 .payment-option {
   @include flex(row, flex-start, flex-start, rem(14));
   padding: rem(16);
-  border: 1px solid rgba($color-text-muted, 0.3);
+  border: 1px solid fade($color-text-muted, 0.3);
   border-radius: $radius-md;
   background-color: $color-field;
   cursor: pointer;
@@ -92,7 +153,7 @@
     width: rem(20);
     height: rem(20);
     margin: rem(2) 0 0;
-    border: 2px solid rgba($color-text-muted, 0.6);
+    border: 2px solid fade($color-text-muted, 0.6);
     border-radius: 50%;
     cursor: pointer;
 
@@ -101,7 +162,7 @@
       width: rem(8);
       height: rem(8);
       border-radius: 50%;
-      background-color: $color-text-main;
+      background-color: $color-on-accent;
       transform: scale(0);
       @include transition(transform);
     }
@@ -180,7 +241,7 @@
     width: 100%;
     margin: rem(4) 0;
     border: none;
-    border-top: 1px solid rgba($color-surface-alt, 0.3);
+    border-top: 1px solid fade($color-surface-alt, 0.3);
   }
 
   &__calc {
@@ -198,12 +259,20 @@
 
     &--total {
       padding-top: rem(10);
-      border-top: 1px dashed rgba($color-surface-alt, 0.6);
+      border-top: 1px dashed fade($color-surface-alt, 0.6);
       color: $color-text-main;
     }
   }
 
   &__value {
     margin: 0;
+  }
+
+  &__link {
+    color: inherit;
+
+    &:hover {
+      color: $color-button-hover;
+    }
   }
 }

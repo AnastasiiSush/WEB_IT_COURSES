@@ -11,13 +11,9 @@
   color: $color-text;
   @include text-style($font-size-small, $line-height-caption, 600);
 
-  &--level {
-    background-color: $color-accent;
-    color: $color-text-main;
-  }
-
+  &--level,
   &--save {
     background-color: $color-accent;
-    color: $color-text-main;
+    color: $color-on-accent;
   }
 }

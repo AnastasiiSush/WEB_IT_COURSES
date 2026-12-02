@@ -26,11 +26,11 @@
 
   &--primary {
     background-color: $color-accent;
-    color: $color-text-main;
+    color: $color-on-accent;
 
     &:hover {
       background-color: $color-button-hover;
-      color: $color-text-main;
+      color: $color-on-accent;
     }
 
     &[aria-pressed='false'] {
@@ -40,7 +40,7 @@
     }
 
     &[aria-pressed='false']:hover {
-      background-color: rgba($color-accent, 0.15);
+      background-color: fade($color-accent, 0.15);
     }
   }
 
@@ -50,7 +50,7 @@
     color: $color-text-main;
 
     &:hover {
-      background-color: rgba($color-accent, 0.15);
+      background-color: fade($color-accent, 0.15);
       color: $color-text-main;
     }
   }
@@ -68,7 +68,7 @@
 
   &--pay {
     padding-inline: rem(8);
-    border-color: rgba($color-text-muted, 0.3);
+    border-color: fade($color-text-muted, 0.3);
     background-color: $color-field;
     color: $color-text-main;
 
@@ -82,7 +82,7 @@
     color: $color-white;
 
     &:hover {
-      background-color: $color-text-main;
+      background-color: $color-ink;
     }
   }
 

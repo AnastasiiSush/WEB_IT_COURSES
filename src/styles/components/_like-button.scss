@@ -1,0 +1,86 @@
+@use '../abstracts' as *;
+
+@keyframes like-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.like-button {
+  @include flex(row, center, center, rem(6));
+  min-height: rem(36);
+  padding: rem(6) rem(14);
+  border: 1px solid fade($color-text-muted, 0.5);
+  border-radius: $radius-pill;
+  background-color: transparent;
+  color: $color-text-main;
+  font-family: inherit;
+  font-size: $font-size-small;
+  font-weight: 600;
+  cursor: pointer;
+  @include transition(background-color, border-color, color, opacity);
+
+  &__icon {
+    font-size: rem(16);
+    line-height: 1;
+    color: $color-text-muted;
+    @include transition(color, transform);
+  }
+
+  &:hover {
+    border-color: $color-accent;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-text-main);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: $color-accent;
+    background-color: fade($color-accent, 0.2);
+
+    .like-button__icon {
+      color: $color-error;
+      transform: scale(1.15);
+    }
+  }
+
+  &--pending {
+    opacity: 0.75;
+  }
+
+  &--shake {
+    animation: like-shake 0.3s ease-in-out 2;
+  }
+
+  // Variant for dark course cards
+  &--card {
+    border-color: fade($color-text, 0.4);
+    color: $color-text;
+
+    .like-button__icon {
+      color: $color-text-alt;
+    }
+
+    &[aria-pressed='true'] {
+      background-color: fade($color-accent, 0.25);
+
+      .like-button__icon {
+        color: $color-accent;
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring($color-text);
+    }
+  }
+}

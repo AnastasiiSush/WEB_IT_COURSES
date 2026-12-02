@@ -30,6 +30,30 @@
     }
   }
 
+  // Mobile: logo … [theme] [burger], nav drops below.
+  // Desktop: logo … nav (centered) … [theme] [cta].
+  &__theme {
+    order: 1;
+    margin-left: auto;
+
+    @include media-up(md) {
+      order: 0;
+      margin-left: 0;
+    }
+  }
+
+  &__burger {
+    order: 2;
+  }
+
+  &__support-link {
+    margin-left: auto;
+  }
+
+  &--checkout &__theme {
+    margin-left: 0;
+  }
+
   &__cta {
     display: none;
 

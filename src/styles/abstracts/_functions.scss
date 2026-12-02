@@ -1,5 +1,4 @@
 @use 'sass:math';
-@use 'sass:color';
 
 $base-font-size: 16px;
 
@@ -7,7 +6,7 @@ $base-font-size: 16px;
   @if math.is-unitless($px) {
     $px: $px * 1px;
   }
-  
+
   @if math.is-unitless($base) {
     $base: $base * 1px;
   }
@@ -15,10 +14,25 @@ $base-font-size: 16px;
   @return math.div($px, $base) * 1rem;
 }
 
-@function tint($c, $amount) {
-  @return color.mix(white, $c, $amount);
+// Colour helpers are runtime (CSS color-mix) so they work with theme
+// custom properties like var(--color-surface), not only with hex values.
+
+/// Colour with transparency: fade($color-accent, 0.2)
+@function fade($c, $alpha) {
+  @return color-mix(in srgb, #{$c} #{math.percentage($alpha)}, transparent);
 }
 
+/// Mix with white: tint($color-error, 30%)
+@function tint($c, $amount) {
+  @return color-mix(in srgb, #{$c}, white #{$amount});
+}
+
+/// Mix with black: shade($color-surface, 6%)
 @function shade($c, $amount) {
-  @return color.mix(black, $c, $amount);
+  @return color-mix(in srgb, #{$c}, black #{$amount});
+}
+
+/// Mix two colours: blend($color-error, $color-surface, 12%)
+@function blend($c1, $c2, $amount) {
+  @return color-mix(in srgb, #{$c1} #{$amount}, #{$c2});
 }

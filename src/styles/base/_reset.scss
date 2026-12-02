@@ -18,7 +18,9 @@ button, input, select, textarea {
   color: inherit;
 }
 
-ul[class], ol[class] {
+// :where() keeps the reset at zero specificity, so any BEM class can override it
+// (e.g. the negative margin of the grid-row mixin on .courses-grid)
+:where(ul[class], ol[class]) {
   list-style: none;
   margin: 0;
   padding: 0;

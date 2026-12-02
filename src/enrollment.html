@@ -3,162 +3,217 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout — VibeCoding | Success IT School</title>
-  <meta name="description" content="Complete your enrollment for the VibeCoding course at Success IT School.">
+  <title data-i18n="enrollment.metaTitle">Checkout | Success IT School</title>
+  <meta name="description" content="Complete your course enrollment at Success IT School.">
+  <%- include('partials/themeInit.ejs') %>
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-page="enrollment">
   <%- include('partials/headerMin.ejs') %>
 
   <main id="main" class="checkout-page">
     <div class="checkout-page__container">
-      <form class="checkout-form" action="enrollment.html" method="post">
-        <h1 class="visually-hidden">Course Enrollment</h1>
+      <div class="checkout-page__main">
+        <div id="checkout-status" class="checkout-page__status"></div>
 
-        <fieldset class="checkout-form__step">
-          <legend class="checkout-form__title">1. Personal Information</legend>
-          <div class="checkout-form__grid checkout-form__grid--2col">
+        <form class="checkout-form" action="enrollment.html" method="post" aria-labelledby="checkout-title">
+          <h1 id="checkout-title" class="visually-hidden" data-i18n="enrollment.title">Course Enrollment</h1>
+
+          <fieldset class="checkout-form__step">
+            <legend class="checkout-form__title" data-i18n="enrollment.step1">1. Course</legend>
             <div class="form-group">
-              <label for="first-name" class="form-label">First Name</label>
+              <label for="course-select" class="form-label" data-i18n="enrollment.course">Course</label>
+              <select id="course-select" name="course_id" class="form-input" required>
+                <option value="">Loading courses…</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-form__step">
+            <legend class="checkout-form__title" data-i18n="enrollment.step2">2. Personal Information</legend>
+            <div class="checkout-form__grid checkout-form__grid--2col">
+              <div class="form-group">
+                <label for="first-name" class="form-label" data-i18n="enrollment.firstName">First Name</label>
+                <input
+                  type="text"
+                  id="first-name"
+                  name="first_name"
+                  class="form-input"
+                  placeholder="e.g. Anastasiia"
+                  autocomplete="given-name"
+                  minlength="2"
+                  maxlength="40"
+                  pattern="[\p{L}'’\s\-]+"
+                  data-pattern-message="Use letters, spaces, apostrophes or hyphens only."
+                  required
+                >
+              </div>
+              <div class="form-group">
+                <label for="last-name" class="form-label" data-i18n="enrollment.lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="last-name"
+                  name="last_name"
+                  class="form-input"
+                  placeholder="e.g. Sushko"
+                  autocomplete="family-name"
+                  minlength="2"
+                  maxlength="40"
+                  pattern="[\p{L}'’\s\-]+"
+                  data-pattern-message="Use letters, spaces, apostrophes or hyphens only."
+                  required
+                >
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label" data-i18n="enrollment.phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-input"
+                  placeholder="+380 50 123 4567"
+                  autocomplete="tel"
+                  maxlength="18"
+                  pattern="\+?[0-9\s\-\(\)]{10,18}"
+                  data-pattern-message="Enter a phone number like +380 50 123 4567 (10–18 digits)."
+                  required
+                >
+              </div>
+              <div class="form-group">
+                <label for="age" class="form-label" data-i18n="enrollment.age">Age</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  class="form-input"
+                  placeholder="18"
+                  inputmode="numeric"
+                  min="16"
+                  max="99"
+                  step="1"
+                  required
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-form__step">
+            <legend class="checkout-form__title" data-i18n="enrollment.step3">3. Contact &amp; Schedule</legend>
+            <div class="form-group">
+              <label for="email" class="form-label" data-i18n="enrollment.email">Email Address</label>
               <input
-                type="text"
-                id="first-name"
-                name="first_name"
+                type="email"
+                id="email"
+                name="email"
                 class="form-input"
-                placeholder="e.g. Anastasiia"
-                autocomplete="given-name"
-                minlength="2"
-                maxlength="40"
+                placeholder="name@example.com"
+                autocomplete="email"
+                maxlength="80"
+                pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}"
+                data-pattern-message="Enter a valid email address, e.g. name@example.com."
+                aria-describedby="email-hint"
                 required
               >
+              <p id="email-hint" class="form-hint" data-i18n="enrollment.emailHint">Your access and receipt will be sent to this email.</p>
+            </div>
+            <div class="checkout-form__grid checkout-form__grid--2col">
+              <div class="form-group">
+                <label for="start-date" class="form-label" data-i18n="enrollment.startDate">Preferred Start Date</label>
+                <input type="date" id="start-date" name="start_date" class="form-input" required>
+              </div>
             </div>
             <div class="form-group">
-              <label for="last-name" class="form-label">Last Name</label>
-              <input
-                type="text"
-                id="last-name"
-                name="last_name"
-                class="form-input"
-                placeholder="e.g. Sushko"
-                autocomplete="family-name"
-                minlength="2"
-                maxlength="40"
-                required
-              >
+              <label for="comment" class="form-label" data-i18n="enrollment.comment">Comment (optional)</label>
+              <textarea
+                id="comment"
+                name="comment"
+                class="form-input form-input--textarea"
+                rows="3"
+                maxlength="300"
+                placeholder="Tell us about your goals or experience" data-i18n-placeholder="enrollment.commentPlaceholder"
+                aria-describedby="comment-counter"
+              ></textarea>
+              <p id="comment-counter" class="form-hint form-hint--counter">0 / 300</p>
             </div>
-          </div>
-        </fieldset>
+          </fieldset>
 
-        <fieldset class="checkout-form__step">
-          <legend class="checkout-form__title">2. Email Address</legend>
-          <div class="form-group">
-            <label for="email" class="form-label">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              class="form-input"
-              placeholder="name@example.com"
-              autocomplete="email"
-              aria-describedby="email-hint"
-              required
-            >
-            <p id="email-hint" class="form-hint">Your access and receipt will be sent to this email.</p>
-          </div>
-        </fieldset>
-
-        <fieldset class="checkout-form__step">
-          <legend class="checkout-form__title">3. Select Payment Option</legend>
-          <div class="payment-options">
-            
-            <label class="payment-option">
-              <input 
-                type="radio" 
-                name="payment_option" 
-                value="full" 
-                class="payment-option__radio" 
-                checked
-              >
-              <span class="payment-option__body">
-                <span class="payment-option__header">
-                  <span class="payment-option__label">Pay Full Amount ($400)</span>
-                  <span class="badge badge--save">Save 15%</span>
+          <fieldset class="checkout-form__step">
+            <legend class="checkout-form__title" data-i18n="enrollment.step4">4. Select Payment Option</legend>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment_option" value="full" class="payment-option__radio" checked>
+                <span class="payment-option__body">
+                  <span class="payment-option__header">
+                    <span class="payment-option__label" data-field="option-full">Pay Full Amount</span>
+                    <span class="badge badge--save" data-i18n="enrollment.save">Save 5%</span>
+                  </span>
+                  <span class="payment-option__desc" data-i18n="enrollment.fullDesc">One-time payment with student discount. Full access to all modules immediately.</span>
                 </span>
-                <span class="payment-option__desc">
-                  One-time payment. Full access to all 12 modules immediately.
+              </label>
 
+              <label class="payment-option">
+                <input type="radio" name="payment_option" value="installment" class="payment-option__radio">
+                <span class="payment-option__body">
+                  <span class="payment-option__header">
+                    <span class="payment-option__label" data-field="option-installment">Monthly Installments</span>
+                  </span>
+                  <span class="payment-option__desc" data-field="option-installment-desc">Pay monthly. Cancel anytime.</span>
                 </span>
-              </span>
-            </label>
+              </label>
+            </div>
+          </fieldset>
 
-            <label class="payment-option">
-              <input 
-                type="radio" 
-                name="payment_option" 
-                value="installment" 
-                class="payment-option__radio"
-              >
-              <span class="payment-option__body">
-                <span class="payment-option__header">
-                  <span class="payment-option__label">Monthly Installments ($100 / mo)</span>
-                </span>
-                <span class="payment-option__desc">
-                  Pay in 4 easy monthly payments. Cancel anytime.
-                </span>
-              </span>
-            </label>
+          <fieldset class="checkout-form__step">
+            <legend class="checkout-form__title" data-i18n="enrollment.step5">5. Payment Method &amp; Action</legend>
 
+            <div class="form-group form-group--checkbox">
+              <input type="checkbox" id="agree" name="agree" class="form-checkbox" data-required-message="Please accept the terms to continue." required>
+              <label for="agree" class="form-label form-label--inline" data-i18n="enrollment.agree">I agree to the Terms of Service and Privacy Policy</label>
+            </div>
+
+            <div class="payment-methods">
+              <button type="submit" name="payment_method" value="apple_pay" class="button button--pay button--apple">
+                Apple Pay
+              </button>
+              <button type="submit" name="payment_method" value="card" class="button button--pay button--card" data-i18n="enrollment.creditCard">
+                Credit Card
+              </button>
+              <button type="submit" name="payment_method" value="google_pay" class="button button--pay button--google">
+                Google Pay
+              </button>
+            </div>
+
+            <div class="checkout-form__submit-block">
+              <button id="submit-enrollment" type="submit" class="button button--primary button--large" data-i18n="enrollment.complete">
+                Complete Enrollment
+              </button>
+              <p class="security-note">
+                <span aria-hidden="true">&#128274;</span>
+                Demo checkout – no real payment is taken.
+              </p>
+            </div>
+          </fieldset>
+        </form>
+
+        <section id="checkout-success" class="checkout-success" aria-labelledby="success-title" hidden>
+          <span class="checkout-success__icon" aria-hidden="true">&#10003;</span>
+          <h2 id="success-title" class="checkout-success__title" tabindex="-1" data-i18n="enrollment.successTitle">You're enrolled!</h2>
+          <p class="checkout-success__text" data-field="success-text"></p>
+          <div class="checkout-success__actions">
+            <a class="button button--primary" href="courses.html" data-field="success-link">Go to Course</a>
+            <button id="enroll-again" type="button" class="button button--secondary" data-i18n="enrollment.enrollAgain">Enroll in Another Course</button>
           </div>
-        </fieldset>
-
-        <fieldset class="checkout-form__step">
-          <legend class="checkout-form__title">4. Payment Method &amp; Action</legend>
-          
-          <div class="payment-methods">
-            <button type="submit" name="payment_method" value="apple_pay" class="button button--pay button--apple">
-              Apple Pay
-            </button>
-            <button type="submit" name="payment_method" value="card" class="button button--pay button--card">
-              Credit Card
-            </button>
-            <button type="submit" name="payment_method" value="google_pay" class="button button--pay button--google">
-              Google Pay
-            </button>
-          </div>
-
-          <div class="checkout-form__submit-block">
-            <button type="submit" class="button button--primary button--large">
-              Complete Enrollment — $380
-            </button>
-            <p class="security-note">
-              <span aria-hidden="true">&#128274;</span>
-              Encrypted 256-bit SSL Connection. Your data is 100% secure.
-            </p>
-          </div>
-        </fieldset>
-      </form>
+        </section>
+      </div>
 
       <aside class="order-summary" aria-labelledby="summary-title">
-        <h2 id="summary-title" class="order-summary__title">Order Summary</h2>
-        <h3 class="order-summary__course-name">VibeCoding</h3>
-        <p class="order-summary__details">4 Months &bull; 12 Modules &bull; Certificate included</p>
+        <h2 id="summary-title" class="order-summary__title" data-i18n="enrollment.summary">Order Summary</h2>
+        <h3 class="order-summary__course-name" data-field="summary-course">No course selected</h3>
+        <p class="order-summary__details" data-field="summary-details">Choose a course to see the price.</p>
 
         <hr class="order-summary__divider">
 
-        <dl class="order-summary__calc">
-          <div class="order-summary__row">
-            <dt>Course Price:</dt>
-            <dd class="order-summary__value">$400</dd>
-          </div>
-          <div class="order-summary__row order-summary__row--discount">
-            <dt>Student Discount (5%):</dt>
-            <dd class="order-summary__value">-$20</dd>
-          </div>
-          <div class="order-summary__row order-summary__row--total">
-            <dt>Total Due Today:</dt>
-            <dd class="order-summary__value"><strong>$380</strong></dd>
-          </div>
-        </dl>
+        <dl class="order-summary__calc" data-field="summary-calc" aria-live="polite"></dl>
       </aside>
 
     </div>

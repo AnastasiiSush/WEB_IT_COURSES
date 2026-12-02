@@ -44,8 +44,9 @@ Common query params:
   - `/topic4/cases?industry=FinTech&_sort=rating&_order=desc`
 
 ## Topic 5 – Online IT Courses
-- `GET /topic5/courses` • `GET /topic5/courses/:id`
-- `GET /topic5/instructors` • `GET /topic5/categories`
+- `GET /topic5/courses` • `GET/PATCH /topic5/courses/:id`
+- `GET /topic5/instructors` • `GET /topic5/instructors/:id` • `GET /topic5/categories`
+- Course filter fields: `category`, `level`, `formats_like`, `durationGroup`; sort by `students`, `rating`, `createdAt`, `price`
 - `GET/POST /topic5/reviews` • `GET/POST /topic5/enrollments`
 - Examples:
   - `/topic5/courses?_sort=rating&_order=desc&categoryId=1&q=JS`

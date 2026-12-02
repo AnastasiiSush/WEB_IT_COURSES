@@ -1,5 +1,10 @@
+// Topic 5 – Online IT Courses Catalog (see api/API_MAP.md and api/routes.json)
+const TOPIC = "/topic5";
+
 export const endpoints = {
-  items: "/test/items",
-  categories: "/test/categories",
-  reviews: "/test/reviews"
+  courses: `${TOPIC}/courses`,
+  instructors: `${TOPIC}/instructors`,
+  categories: `${TOPIC}/categories`,
+  reviews: `${TOPIC}/reviews`,
+  enrollments: `${TOPIC}/enrollments`,
 };

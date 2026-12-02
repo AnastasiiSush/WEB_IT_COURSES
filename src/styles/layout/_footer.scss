@@ -19,7 +19,7 @@
     grid-template-columns: 1fr;
     gap: rem(48);
     padding-bottom: rem(48);
-    border-bottom: 1px solid rgba($color-surface-alt, 0.2);
+    border-bottom: 1px solid fade($color-surface-alt, 0.2);
 
     @include media-up(lg) {
       grid-template-columns: 1fr 2fr;

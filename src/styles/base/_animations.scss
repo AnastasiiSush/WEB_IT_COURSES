@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/// Plain fade in
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(var(--slide-from, 16px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.is-appearing {
+  @include animate(appear, slow);
+}
+
+.is-fading {
+  @include animate(fade, base);
+}
+
+.is-sliding {
+  @include animate(slide, base);
+}

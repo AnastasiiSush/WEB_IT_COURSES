@@ -155,7 +155,7 @@
         right: rem(-16);
         width: 1px;
         height: 100%;
-        background-color: rgba($color-text, 0.15);
+        background-color: fade($color-text, 0.15);
       }
     }
   }
@@ -206,6 +206,11 @@
 
   &__subtitle {
     margin: 0;
+  }
+
+  &__more {
+    @include flex(row, center, center);
+    margin-top: rem(32);
   }
 
   &__list {

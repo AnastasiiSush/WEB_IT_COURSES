@@ -21,7 +21,7 @@
   z-index: $z-skip-link;
   padding: rem(8) rem(16);
   border-radius: $radius-sm;
-  background-color: $color-text-main;
+  background-color: $color-ink;
   color: $color-white;
   transform: translateY(-200%);
   @include transition(transform);

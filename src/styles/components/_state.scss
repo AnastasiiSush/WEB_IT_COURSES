@@ -1,0 +1,124 @@
+@use '../abstracts' as *;
+
+// Loading / error / empty states and skeleton placeholders
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@mixin skeleton-bg($base: $color-surface) {
+  background: linear-gradient(90deg, shade($base, 6%) 25%, tint($base, 40%) 50%, shade($base, 6%) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.list-status:empty {
+  display: none;
+}
+
+.state {
+  @include flex(column, center, center, rem(12));
+  padding: rem(32) rem(20);
+  border: 1px dashed fade($color-surface-alt, 0.4);
+  border-radius: $radius-lg;
+  background-color: $color-field;
+  text-align: center;
+  @include animate(fade, base);
+
+  &__title {
+    margin: 0;
+    font-weight: 700;
+    color: $color-text-main;
+  }
+
+  &__text {
+    max-width: rem(520);
+    margin: 0;
+    color: $color-text-muted;
+  }
+
+  &--error {
+    border-style: solid;
+    border-color: fade($color-error, 0.5);
+    background-color: blend($color-error, $color-surface, 10%);
+
+    .state__title {
+      color: $color-error;
+    }
+  }
+
+  &--loading {
+    border-style: solid;
+  }
+}
+
+.spinner {
+  width: rem(32);
+  height: rem(32);
+  border: 3px solid fade($color-accent, 0.25);
+  border-top-color: $color-accent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.skeleton-card {
+  @include flex(column, flex-start, stretch, rem(14));
+  height: 100%;
+  min-height: rem(300);
+  padding: rem(24);
+  border-radius: $radius-lg;
+  background-color: $color-surface-alt;
+}
+
+.skeleton {
+  display: block;
+  height: rem(14);
+  border-radius: $radius-sm;
+  @include skeleton-bg($color-surface-alt);
+
+  &--pill {
+    width: rem(90);
+    height: rem(24);
+    border-radius: $radius-pill;
+  }
+
+  &--title {
+    width: 75%;
+    height: rem(24);
+  }
+
+  &--text {
+    width: 100%;
+  }
+
+  &--short {
+    width: 60%;
+  }
+
+  &--button {
+    width: rem(120);
+    height: rem(36);
+    margin-top: auto;
+    align-self: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .spinner {
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+  }
+}

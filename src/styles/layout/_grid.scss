@@ -5,13 +5,32 @@
   padding-block: rem(32);
 }
 
+// Catalog grid built on the own grid-row / grid-col mixins (12-column system):
+// mobile 12/12 (1 per row), from 768px 6/12 (2 per row; the filters sidebar takes the rest).
 .courses-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(16);
+  @include grid-row($gutter-sm);
 
   @include media-up(md) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: rem(24);
+    @include grid-row($gutter-md);
+  }
+
+  &__item {
+    @include grid-col(12, 12, $gutter-sm);
+
+    @include media-up(md) {
+      @include grid-col(6, 12, $gutter-md);
+    }
+  }
+}
+
+// Cards appear one after another (stagger)
+.courses-grid__item,
+.courses-preview__item {
+  @include animate(appear, slow);
+
+  @for $i from 2 through 6 {
+    &:nth-child(#{$i}) {
+      animation-delay: ($i - 1) * 60ms;
+    }
   }
 }

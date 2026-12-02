@@ -1,0 +1,161 @@
+{
+  "common": {
+    "brand": "Success IT School",
+    "skipLink": "Skip to content",
+    "exploreCourses": "Explore Courses",
+    "contactSupport": "Contact Support",
+    "copyright": "© 2026 Success IT School. All rights reserved.",
+    "loadingCourses": "Loading courses…"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "courses": "Courses",
+    "about": "About us",
+    "contacts": "Contacts",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "needHelp": "Need help? Contact Support"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "darkTitle": "Dark theme",
+    "lightTitle": "Light theme"
+  },
+  "footer": {
+    "label": "Footer",
+    "tagline": "Empowering the next generation of tech leaders with practical, industry-driven education.",
+    "courses": "Courses",
+    "company": "Company",
+    "resources": "Resources",
+    "python": "Python Developer",
+    "gamedev": "Game Developer",
+    "web": "Web Developer",
+    "about": "About Us",
+    "mentors": "Mentors",
+    "howItWorks": "How It Works",
+    "curriculum": "Curriculum",
+    "enrollment": "Enrollment"
+  },
+  "home": {
+    "metaTitle": "Success IT School | Home",
+    "badge": "🔥 Admissions Open for 2027",
+    "title": "Master an IT Profession from Scratch and Get Your First Job Offer",
+    "description": "Practical courses taught by top industry mentors. Build a real-world portfolio and get fully prepared for technical interviews in 4 months.",
+    "viewCurriculum": "View Curriculum",
+    "heroAlt": "Students learning programming in an IT classroom",
+    "stats": {
+      "label": "Key statistics",
+      "graduates": "Graduates Employed",
+      "hiring": "Hiring Success Rate",
+      "rating": "Average Student Rating",
+      "partners": "Partner IT Companies"
+    },
+    "benefits": {
+      "title": "Why Learn With Us",
+      "subtitle": "Everything you need to go from a complete beginner to a hired tech professional.",
+      "projectsTitle": "Real-World Projects",
+      "projectsText": "Build 3+ commercial-grade portfolio projects during your studies to showcase to employers.",
+      "mentorshipTitle": "1-on-1 Mentorship",
+      "mentorshipText": "Get personal code reviews, detailed feedback, and answers to your questions from Senior engineers.",
+      "careerTitle": "Career Guarantee",
+      "careerText": "Prepare your CV, practice mock technical interviews, and get direct referrals to partner companies."
+    },
+    "popular": {
+      "title": "Explore Popular Courses",
+      "subtitle": "Choose from high-demand IT directions and launch your new career.",
+      "viewAll": "View All Courses"
+    },
+    "journey": {
+      "title": "How Your Learning Journey Works",
+      "subtitle": "A structured 4-step path designed for maximum practical skill acquisition.",
+      "step1Title": "Watch & Learn",
+      "step1Text": "Interactive video lessons, code walkthroughs, and live Q&A webinars.",
+      "step2Title": "Practice & Code",
+      "step2Text": "Solve real coding challenges and receive individual mentor feedback on GitHub.",
+      "step3Title": "Build Portfolio",
+      "step3Text": "Develop a complex capstone project that proves your job readiness.",
+      "step4Title": "Get Hired",
+      "step4Text": "Pass mock technical interviews, polish your CV, and start receiving job offers."
+    },
+    "experts": {
+      "title": "Learn From Top Industry Experts",
+      "subtitle": "Gain practical skills from Senior developers and Tech Leads working in global IT companies."
+    }
+  },
+  "catalog": {
+    "metaTitle": "Courses Catalog | Success IT School",
+    "title": "Choose Your Career Path in IT",
+    "subtitle": "Explore high-demand programming, design, and analytics courses with 1-on-1 mentorship.",
+    "searchLabel": "Search courses",
+    "searchPlaceholder": "Search courses...",
+    "quickFilters": "Quick category filters",
+    "allCourses": "All Courses",
+    "sortBy": "Sort by:",
+    "sort": {
+      "popularity": "Popularity",
+      "rating": "Top Rated",
+      "newest": "Newest",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
+    "pagination": "Pagination",
+    "filters": {
+      "label": "Course filters",
+      "title": "Filters",
+      "reset": "Reset all",
+      "direction": "Direction",
+      "level": "Level",
+      "format": "Format",
+      "duration": "Duration",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "mentoring": "With 1-on-1 Mentoring",
+      "selfPaced": "Self-Paced",
+      "guarantee": "Career Guarantee",
+      "months1to3": "1–3 Months",
+      "months4to6": "4–6 Months",
+      "months6plus": "6+ Months"
+    }
+  },
+  "details": {
+    "metaTitle": "Course Details | Success IT School",
+    "breadcrumb": "Breadcrumb",
+    "enrollNow": "Enroll Now",
+    "installments": "Pay in Installments",
+    "playPreview": "Play course preview video",
+    "modules": "Modules",
+    "reviews": "Student Reviews",
+    "ctaTitle": "Ready to Start Your Career in IT?",
+    "checkout": "Proceed to Checkout"
+  },
+  "enrollment": {
+    "metaTitle": "Checkout | Success IT School",
+    "title": "Course Enrollment",
+    "step1": "1. Course",
+    "course": "Course",
+    "step2": "2. Personal Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone Number",
+    "age": "Age",
+    "step3": "3. Contact & Schedule",
+    "email": "Email Address",
+    "emailHint": "Your access and receipt will be sent to this email.",
+    "startDate": "Preferred Start Date",
+    "comment": "Comment (optional)",
+    "commentPlaceholder": "Tell us about your goals or experience",
+    "step4": "4. Select Payment Option",
+    "save": "Save 5%",
+    "fullDesc": "One-time payment with student discount. Full access to all modules immediately.",
+    "step5": "5. Payment Method & Action",
+    "agree": "I agree to the Terms of Service and Privacy Policy",
+    "creditCard": "Credit Card",
+    "complete": "Complete Enrollment",
+    "successTitle": "You're enrolled!",
+    "enrollAgain": "Enroll in Another Course",
+    "summary": "Order Summary"
+  }
+}

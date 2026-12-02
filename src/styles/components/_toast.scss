@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.toast-region {
+  position: fixed;
+  right: rem(16);
+  bottom: rem(16);
+  left: rem(16);
+  z-index: $z-skip-link;
+  @include flex(column, flex-end, stretch, rem(8));
+  pointer-events: none;
+
+  @include media-up(md) {
+    left: auto;
+    width: rem(380);
+  }
+}
+
+.toast {
+  @include flex(row, space-between, flex-start, rem(12));
+  padding: rem(14) rem(16);
+  border-left: 4px solid $color-accent;
+  border-radius: $radius-md;
+  background-color: $color-ink;
+  color: $color-white;
+  box-shadow: $shadow-lg;
+  font-size: $font-size-small;
+  pointer-events: auto;
+  @include animate(slide, base); // slides up from below
+
+  &--error {
+    border-left-color: tint($color-error, 30%);
+  }
+
+  &__close {
+    flex-shrink: 0;
+    padding: 0 rem(4);
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: rem(20);
+    line-height: 1;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring($color-white);
+    }
+  }
+}

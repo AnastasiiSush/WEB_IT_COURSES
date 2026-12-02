@@ -3,39 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Courses Catalog | Success IT School</title>
+  <title data-i18n="catalog.metaTitle">Courses Catalog | Success IT School</title>
   <meta name="description" content="Explore high-demand programming, design, and analytics courses with 1-on-1 mentorship.">
+  <%- include('partials/themeInit.ejs') %>
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-page="catalog">
   <%- include('partials/headerFull.ejs', { active: 'courses' }) %>
 
   <main id="main" class="catalog-page">
     <section class="catalog-hero" aria-labelledby="catalog-title">
       <div class="catalog-hero__container">
-        <h1 id="catalog-title" class="catalog-hero__title">Choose Your Career Path in IT</h1>
-        <p class="catalog-hero__subtitle">
+        <h1 id="catalog-title" class="catalog-hero__title" data-i18n="catalog.title">Choose Your Career Path in IT</h1>
+        <p class="catalog-hero__subtitle" data-i18n="catalog.subtitle">
           Explore high-demand programming, design, and analytics courses with 1-on-1 mentorship.
         </p>
 
         <div class="catalog-hero__toolbar">
           <form class="search-form" action="courses.html" method="get" role="search">
-            <label for="course-search" class="visually-hidden">Search courses</label>
+            <label for="course-search" class="visually-hidden" data-i18n="catalog.searchLabel">Search courses</label>
             <input
               id="course-search"
               name="q"
               type="search"
               class="input"
-              placeholder="Search courses..."
+              placeholder="Search courses..." data-i18n-placeholder="catalog.searchPlaceholder"
+              maxlength="60"
+              autocomplete="off"
             >
           </form>
 
-          <div class="quick-filters" role="group" aria-label="Quick category filters">
-            <button type="button" class="button button--primary button--sm" aria-pressed="true">All Courses</button>
-            <button type="button" class="button button--primary button--sm" aria-pressed="false">Python</button>
-            <button type="button" class="button button--primary button--sm" aria-pressed="false">GameDev</button>
-            <button type="button" class="button button--primary button--sm" aria-pressed="false">Web</button>
-            <button type="button" class="button button--primary button--sm" aria-pressed="false">QA</button>
+          <div class="quick-filters" role="group" aria-label="Quick category filters" data-i18n-aria-label="catalog.quickFilters">
+            <button type="button" class="button button--primary button--sm" data-category="" aria-pressed="true" data-i18n="catalog.allCourses">All Courses</button>
+            <button type="button" class="button button--primary button--sm" data-category="python" aria-pressed="false">Python</button>
+            <button type="button" class="button button--primary button--sm" data-category="gamedev" aria-pressed="false">GameDev</button>
+            <button type="button" class="button button--primary button--sm" data-category="web" aria-pressed="false">Web</button>
+            <button type="button" class="button button--primary button--sm" data-category="qa" aria-pressed="false">QA</button>
           </div>
         </div>
       </div>
@@ -46,106 +49,109 @@
 
           <section class="catalog-results" aria-labelledby="results-count">
             <div class="catalog-results__header">
-              <h2 id="results-count" class="catalog-results__count text--body">Showing <%= courses.length %> courses</h2>
+              <h2 id="results-count" data-i18n="common.loadingCourses" class="catalog-results__count text--body" tabindex="-1" aria-live="polite">Loading courses…</h2>
 
               <div class="sort-control">
-                <label for="sort-select" class="sort-control__label">Sort by:</label>
+                <label for="sort-select" class="sort-control__label" data-i18n="catalog.sortBy">Sort by:</label>
                 <select id="sort-select" name="sort" class="sort-control__select">
-                  <option value="popularity">Popularity</option>
-                  <option value="newest">Newest</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
+                  <option value="popularity" data-i18n="catalog.sort.popularity">Popularity</option>
+                  <option value="rating" data-i18n="catalog.sort.rating">Top Rated</option>
+                  <option value="newest" data-i18n="catalog.sort.newest">Newest</option>
+                  <option value="price-asc" data-i18n="catalog.sort.priceAsc">Price: Low to High</option>
+                  <option value="price-desc" data-i18n="catalog.sort.priceDesc">Price: High to Low</option>
                 </select>
               </div>
             </div>
 
-            <ul class="courses-grid">
-              <% courses.forEach(function(course) { %>
-              <li><%- include('partials/card.ejs', { course: course }) %></li>
-              <% }); %>
-            </ul>
+            <ul id="courses-list" class="courses-grid"></ul>
+
+            <nav id="courses-pagination" class="pagination" aria-label="Pagination" data-i18n-aria-label="catalog.pagination" hidden></nav>
           </section>
 
 
-          <aside class="catalog-filters" aria-label="Course filters">
+          <aside class="catalog-filters" aria-label="Course filters" data-i18n-aria-label="catalog.filters.label">
             <div class="catalog-filters__header">
-              <h2 class="catalog-filters__title text--body">Filters</h2>
-              <button type="reset" form="filters-form" class="catalog-filters__reset">Reset all</button>
+              <h2 class="catalog-filters__title text--body" data-i18n="catalog.filters.title">Filters</h2>
+              <button type="reset" form="filters-form" class="catalog-filters__reset" data-i18n="catalog.filters.reset">Reset all</button>
             </div>
 
             <form id="filters-form" class="filters-form" action="courses.html" method="get">
               <fieldset class="filters-form__group">
-                <legend class="filters-form__legend">Direction</legend>
+                <legend class="filters-form__legend" data-i18n="catalog.filters.direction">Direction</legend>
                 <ul class="filters-form__list">
                   <li class="filters-form__item">
-                    <input class="filters-form__checkbox" type="checkbox" id="dir-web" name="direction" value="web">
+                    <input class="filters-form__checkbox" type="checkbox" id="dir-web" name="category" value="web">
                     <label for="dir-web" class="filters-form__label">Web</label>
                   </li>
                   <li class="filters-form__item">
-                    <input class="filters-form__checkbox" type="checkbox" id="dir-python" name="direction" value="python">
+                    <input class="filters-form__checkbox" type="checkbox" id="dir-python" name="category" value="python">
                     <label for="dir-python" class="filters-form__label">Python</label>
                   </li>
                   <li class="filters-form__item">
-                    <input class="filters-form__checkbox" type="checkbox" id="dir-vibecoding" name="direction" value="vibecoding">
+                    <input class="filters-form__checkbox" type="checkbox" id="dir-vibecoding" name="category" value="vibecoding">
                     <label for="dir-vibecoding" class="filters-form__label">VibeCoding</label>
                   </li>
                   <li class="filters-form__item">
-                    <input class="filters-form__checkbox" type="checkbox" id="dir-gamedev" name="direction" value="gamedev">
+                    <input class="filters-form__checkbox" type="checkbox" id="dir-gamedev" name="category" value="gamedev">
                     <label for="dir-gamedev" class="filters-form__label">GameDev</label>
+                  </li>
+                  <li class="filters-form__item">
+                    <input class="filters-form__checkbox" type="checkbox" id="dir-qa" name="category" value="qa">
+                    <label for="dir-qa" class="filters-form__label">QA</label>
                   </li>
                 </ul>
               </fieldset>
 
               <fieldset class="filters-form__group">
-                <legend class="filters-form__legend">Level</legend>
+                <legend class="filters-form__legend" data-i18n="catalog.filters.level">Level</legend>
                 <ul class="filters-form__list">
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="lvl-beginner" name="level" value="beginner">
-                    <label for="lvl-beginner" class="filters-form__label">Beginner</label>
+                    <label for="lvl-beginner" class="filters-form__label" data-i18n="catalog.filters.beginner">Beginner</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="lvl-intermediate" name="level" value="intermediate">
-                    <label for="lvl-intermediate" class="filters-form__label">Intermediate</label>
+                    <label for="lvl-intermediate" class="filters-form__label" data-i18n="catalog.filters.intermediate">Intermediate</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="lvl-advanced" name="level" value="advanced">
-                    <label for="lvl-advanced" class="filters-form__label">Advanced</label>
+                    <label for="lvl-advanced" class="filters-form__label" data-i18n="catalog.filters.advanced">Advanced</label>
                   </li>
                 </ul>
               </fieldset>
 
               <fieldset class="filters-form__group">
-                <legend class="filters-form__legend">Format</legend>
+                <legend class="filters-form__legend" data-i18n="catalog.filters.format">Format</legend>
                 <ul class="filters-form__list">
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="fmt-mentoring" name="format" value="mentoring">
-                    <label for="fmt-mentoring" class="filters-form__label">With 1-on-1 Mentoring</label>
+                    <label for="fmt-mentoring" class="filters-form__label" data-i18n="catalog.filters.mentoring">With 1-on-1 Mentoring</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="fmt-selfpaced" name="format" value="self-paced">
-                    <label for="fmt-selfpaced" class="filters-form__label">Self-Paced</label>
+                    <label for="fmt-selfpaced" class="filters-form__label" data-i18n="catalog.filters.selfPaced">Self-Paced</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="fmt-guarantee" name="format" value="guarantee">
-                    <label for="fmt-guarantee" class="filters-form__label">Career Guarantee</label>
+                    <label for="fmt-guarantee" class="filters-form__label" data-i18n="catalog.filters.guarantee">Career Guarantee</label>
                   </li>
                 </ul>
               </fieldset>
 
               <fieldset class="filters-form__group">
-                <legend class="filters-form__legend">Duration</legend>
+                <legend class="filters-form__legend" data-i18n="catalog.filters.duration">Duration</legend>
                 <ul class="filters-form__list">
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="dur-1-3" name="duration" value="1-3">
-                    <label class="filters-form__label" for="dur-1-3">1–3 Months</label>
+                    <label class="filters-form__label" for="dur-1-3" data-i18n="catalog.filters.months1to3">1–3 Months</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="dur-4-6" name="duration" value="4-6">
-                    <label class="filters-form__label" for="dur-4-6">4–6 Months</label>
+                    <label class="filters-form__label" for="dur-4-6" data-i18n="catalog.filters.months4to6">4–6 Months</label>
                   </li>
                   <li class="filters-form__item">
                     <input class="filters-form__checkbox" type="checkbox" id="dur-6plus" name="duration" value="6plus">
-                    <label class="filters-form__label" for="dur-6plus">6+ Months</label>
+                    <label class="filters-form__label" for="dur-6plus" data-i18n="catalog.filters.months6plus">6+ Months</label>
                   </li>
                 </ul>
               </fieldset>

@@ -68,8 +68,18 @@
     padding: rem(2) rem(10);
     border-radius: $radius-pill;
     background-color: $color-accent;
-    color: $color-text-main;
+    color: $color-on-accent;
     @include text-style($font-size-caption, $line-height-caption, 600);
+  }
+
+  &__stats {
+    @include flex(row, space-between, center, rem(12));
+    margin-bottom: rem(16);
+  }
+
+  &__rating {
+    font-weight: 600;
+    color: $color-text;
   }
 
   &__footer {

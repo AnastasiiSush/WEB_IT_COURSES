@@ -1,5 +1,22 @@
 @use '../abstracts' as *;
 
+.course-page {
+  background-color: $color-surface;
+
+  // Course content fades in once loaded (hidden -> visible restarts the animation)
+  &__content {
+    @include animate(fade, slow);
+  }
+
+  &__status {
+    @include container();
+
+    &:not(:empty) {
+      padding-block: rem(48) rem(64);
+    }
+  }
+}
+
 .course-details {
   width: 100%;
   padding-block: rem(32) rem(48);
@@ -41,6 +58,16 @@
   &__description {
     margin: 0;
     max-width: rem(600);
+  }
+
+  &__instructor {
+    margin: 0;
+    font-weight: 600;
+    color: $color-text-main;
+
+    &:empty {
+      display: none;
+    }
   }
 
   &__actions {
@@ -99,7 +126,7 @@
   &__card {
     @include flex(column, flex-start, stretch, rem(4));
     padding: rem(16);
-    border: 1px solid rgba($color-surface-alt, 0.4);
+    border: 1px solid fade($color-surface-alt, 0.4);
     border-radius: $radius-md;
     box-shadow: $shadow-sm;
   }
@@ -138,7 +165,7 @@
     border: none;
     border-radius: 50%;
     background-color: $color-accent;
-    color: $color-text-main;
+    color: $color-on-accent;
     font-size: rem(20);
     cursor: pointer;
     box-shadow: $shadow-md;
@@ -209,7 +236,7 @@
       height: rem(24);
       border-radius: 50%;
       background-color: $color-accent;
-      color: $color-text-main;
+      color: $color-on-accent;
     }
   }
 
@@ -225,8 +252,76 @@
     padding: 0 rem(20) rem(20) rem(60);
   }
 
+  &[open] &__content {
+    --slide-from: -6px;
+    @include animate(slide, fast);
+  }
+
   &__text {
     margin: 0;
+    color: $color-text-muted;
+  }
+}
+
+.reviews {
+  width: 100%;
+  padding-block: rem(48) rem(16);
+  background-color: $color-surface;
+
+  &__container {
+    @include container();
+    @include flex(column, flex-start, stretch, rem(20));
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-text-main;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(16);
+
+    @include media-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.review {
+  @include flex(column, flex-start, stretch, rem(8));
+  padding: rem(20);
+  border: 1px solid fade($color-surface-alt, 0.3);
+  border-radius: $radius-md;
+  background-color: $color-field;
+  box-shadow: $shadow-sm;
+
+  &__header {
+    @include flex(row, space-between, center, rem(8));
+  }
+
+  &__author {
+    font-weight: 700;
+    color: $color-text-main;
+  }
+
+  &__rating {
+    color: $color-button-hover;
+    letter-spacing: rem(2);
+  }
+
+  &__text {
+    margin: 0;
+    color: $color-text-main;
+  }
+
+  &__date {
+    font-size: $font-size-caption;
     color: $color-text-muted;
   }
 }
